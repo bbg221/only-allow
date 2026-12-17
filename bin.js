@@ -56,3 +56,16 @@ If you don't have Bun, go to https://bun.sh/docs/installation and find installat
   }
   process.exit(1)
 }
+
+// Add: programmatic API - check(packageName) returns true if running package is correct
+function check(packageName) {
+  const whichPmRuns = require('which-pm-runs');
+  const availablePMList = ['npm', 'cnpm', 'pnpm', 'yarn', 'bun'];
+  if (!availablePMList.includes(packageName)) {
+    throw new Error(`"${packageName}" is not a valid package manager. Available: npm, cnpm, pnpm, yarn, bun`);
+  }
+  const usedPm = whichPmRuns();
+  return usedPm && usedPm.name === packageName;
+}
+
+module.exports = { check };
